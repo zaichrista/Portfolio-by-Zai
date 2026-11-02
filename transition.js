@@ -276,6 +276,7 @@
   }
 
   window.addEventListener('popstate', function () {
+    if (document.getElementById('flowMask')) return;   // the home page: links to its own sections change the hash, and the page just scrolls
     if (!document.querySelector('.pages') || busy) { location.reload(); return; }
     var list = tiles(), cur = list.findIndex(function (t) { return t.hasAttribute('aria-current'); }), tgt = indexOf(location.href);
     if (tgt < 0) { location.reload(); return; }
