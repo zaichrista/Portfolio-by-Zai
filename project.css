@@ -61,7 +61,7 @@ a:hover { text-decoration-thickness: 2px; }
 .arrow { font-size: clamp(26px, 2.6vw, 48px); line-height: 1; text-decoration: none; padding: .1em .25em; transition: transform .25s ease; }
 .arrow:first-child:hover { transform: translateX(-.15em); }
 .arrow:last-child:hover { transform: translateX(.15em); }
-.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1vw; width: 100%; max-width: 600px; margin: 0 auto; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; width: 100%; max-width: 480px; margin: 0 auto; }
 .tile { display: block; aspect-ratio: 2 / 1; padding: .2em; text-decoration: none; opacity: .6; transition: opacity .25s; }
 .logo { display: block; width: 100%; height: 100%; background: var(--logo) center / contain no-repeat; }
 .tile:hover, .tile[aria-current="page"] { opacity: 1; }
