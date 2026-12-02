@@ -31,17 +31,13 @@ a { color: inherit; text-decoration: none; }
 .site-head {
   position: fixed; inset: 0 0 auto 0; z-index: 2;
   display: flex; justify-content: space-between; align-items: flex-start;
-  padding: 1.75vw; font-family: var(--mono); font-size: clamp(14px, 1.05vw, 21px); line-height: 1.2;
+  padding: 1.75vw; font-family: var(--mono); font-size: clamp(13px, 1.05vw, 21px); line-height: 1.2;
 }
-/* Content now scrolls under the fixed header: a soft blur keeps the name and menu legible. Only once the C has passed (see .swapped). */
-.site-head::before { content: ''; display: none; position: absolute; inset: 0 0 -2.5vw 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
-.site-head.swapped::before { display: block; }
 .site-head nav { display: flex; gap: 2.2em; padding-top: .25em; }
 .site-head nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 /* One SVG holds the whole lockup. */
-.hero-wrap { position: relative; height: 250vh; }   /* RANGE_VH (1.5 windows of zoom) + the window the stage is pinned in */
-.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.stage { position: fixed; inset: 0; display: grid; place-items: center; }
 .lockup { width: min(46vw, 92vh * 920 / 560); height: auto; overflow: visible; display: block; }
 
 /* origin = centre of the C, so scaling zooms into the C and translating brings it to the middle of the window */
@@ -68,48 +64,42 @@ a { color: inherit; text-decoration: none; }
 .nudge.show { opacity: 1; transition: opacity 1.6s ease; }
 .ch { display: inline-block; will-change: transform; }
 
-:root { --sky: #87ceeb; --blush: #f7d4d6; --gutter: 1.75vw; --small: clamp(14px, 1.05vw, 21px); }
+/* Real height is set in JS (zoom distance + content height); this is only the no-JS fallback. */
+.scroll-space { height: 400vh; }
 
-/* The colour layer is fixed behind everything and fades from section to section; the page itself scrolls natively.
-   The list starts under the pinned hero (-100vh) and fades in as the C's blue fills the window (see JS). */
-.bg { position: fixed; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
-.flow-mask { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
-.flow { position: relative; padding-inline: var(--gutter); }
+:root { --sky: #87ceeb; --blush: #f7d4d6; --gutter: 1.75vw; --small: clamp(13px, 1.05vw, 21px); }
+
+/* Work, about and footer live in one tall column inside a fixed window; JS slides it up as you scroll.
+   The bg sits behind it and takes over from the C's blue disc once the disc fills the window. */
+.bg, .flow-mask { position: fixed; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+.flow-mask { overflow: hidden; }
+.flow-mask.masked { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 5vh, #000 12vh); mask-image: linear-gradient(to bottom, transparent 0, transparent 5vh, #000 12vh); }
+.flow { position: relative; will-change: transform; padding-inline: var(--gutter); }
 .flow a:hover { text-decoration: underline; text-underline-offset: .25em; }
-html { scroll-behavior: smooth; }
-.work, .about, .cv { scroll-margin-top: 4vh; }
 .label { margin: 0; font-weight: 700; font-size: var(--small); }
 .label span { opacity: .6; font-weight: 400; }
 
-.works { padding: 16vh 0 14vh; }
-.work + .work { margin-top: 18vh; }
-.rows { list-style: none; margin: 4.5vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5vh var(--gutter); }
-.fashion .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.rows .lead { grid-column: 1 / -1; }
-
-/* A project card: the work first, then its name and role. */
+.work { padding: 19vh 0 34vh; }
+.rows { list-style: none; margin: 6vh 0 0; padding: 0; }
 .row {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "media media" "brand brand" "role more";
-  align-items: baseline; align-content: start; column-gap: 1.5vw; row-gap: .5vw; height: 100%; transition: opacity .3s ease;
+  display: grid; grid-template-columns: 1.5fr 1fr auto; align-items: baseline; gap: 2vw;
+  padding: 3vw 0; border-top: 1px solid #000; transition: opacity .3s ease;
 }
-.media { grid-area: media; display: block; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: .6vw; border: 1px solid #000; background: rgba(255, 255, 255, .4); }
-.media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-.lead .media { aspect-ratio: 21 / 9; }
-.fashion .media { aspect-ratio: 5 / 4; }
-.fashion .media img { object-position: 50% 18%; }
-.research .media { aspect-ratio: 4 / 3; }
-.brand { grid-area: brand; font-size: clamp(20px, 2.3vw, 46px); line-height: 1.05; letter-spacing: -.01em; }
-.lead .brand { font-size: clamp(24px, 3.4vw, 68px); }
-.role { grid-area: role; font-size: var(--small); }
-.more { grid-area: more; font-size: var(--small); white-space: nowrap; }
+.rows li:last-child .row { border-bottom: 1px solid #000; }
+/* Desktop scroll: strategy, fashion & design and research follow each other as one block with full-size rows; you scroll through
+   them, with room above and below. */
+html:not(.static) .works { padding: 19vh 0 30vh; }
+html:not(.static) .work { padding: 0; }
+html:not(.static) .work + .work { margin-top: 14vh; }
+html:not(.static) .after { position: absolute; left: var(--pan, 100vw); width: 100%; padding-inline: var(--gutter); }
+.static .work + .work { padding-top: 0; }
+.static .work:not(:last-child) { padding-bottom: 6vh; }
+.brand { font-size: clamp(22px, 4.1vw, 84px); line-height: 1; letter-spacing: -.01em; }
+.role, .more { font-size: var(--small); }
 .more span { display: inline-block; transition: transform .25s ease; }
-.row:hover .more span { transform: translateX(.25em); }
-@media (hover: hover) {
-  .rows:hover .row { opacity: .4; }
-  .rows .row:hover { opacity: 1; text-decoration: none; }
-  .row:hover .media img { transform: scale(1.045); }
-}
-.row:focus-visible { outline: 2px solid #000; outline-offset: 6px; }
+.rows:hover .row { opacity: .35; }
+.rows .row:hover { opacity: 1; text-decoration: none; }
+.row:hover .more span { transform: translate(.2em, -.2em); }
 
 .about { position: relative; height: 100vh; padding: 11vh 0 4vh; display: flex; flex-direction: column; justify-content: center; }
 .statement { max-width: 17em; margin: 5vh 0 11vh; font-size: clamp(24px, 3.4vw, 66px); line-height: 1.1; letter-spacing: -.01em; }
@@ -119,16 +109,54 @@ html { scroll-behavior: smooth; }
 .cv { padding: 24vh 0 26vh; }
 .foot { min-height: 110vh; display: flex; flex-direction: column; justify-content: space-between; padding: 12vh 0 var(--gutter); border-top: 1px solid #000; }
 .hire { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0; }
-.cv .bio { max-width: 40em; margin: 6vh 0 15vh; font-size: clamp(18px, 2.1vw, 40px); line-height: 1.25; }
-.stats { list-style: none; margin: 0 0 18vh; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4vw; }
-.stats li { border-top: 1px solid #000; padding-top: 1.2vw; }
-.stats b { display: block; font-weight: 400; font-size: clamp(34px, 5.4vw, 104px); line-height: 1; letter-spacing: -.03em; margin-bottom: .5em; }
-.stats span { display: block; font-size: var(--small); line-height: 1.45; max-width: 22em; }
-.cv-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; font-size: var(--small); line-height: 1.75; }
-.cv-cols p { margin: 0 0 2.5em; max-width: 30em; }
-.cv-cols .label { margin: 0 0 1.6em; }
-.cv-cols p + .label { margin-top: 4em; }
-.cv-cols b { font-weight: 500; }   /* headings 700, job titles / institutions 500, what I did 400 */
+/* CV: one reading column for experience, with supporting details alongside. */
+.cv .cv-inner { max-width: 1240px; margin-inline: auto; }
+.cv .cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 32px 64px; padding-bottom: 48px; border-bottom: 1px solid currentColor; }
+.cv .cv-eyebrow { margin: 0 0 20px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.cv h2 { margin: 0; font-size: clamp(28px, 3.5vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
+.cv .cv-title { margin: 16px 0 0; max-width: 36em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
+.cv .cv-summary { max-width: 66ch; margin: 24px 0 0; font-size: 15px; line-height: 1.75; }
+.cv .cv-download { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 16px; border: 1px solid currentColor; font-size: 14px; line-height: 1.4; }
+.cv .cv-download span:first-child { font-size: 12px; }
+.cv .cv-download span:last-child { margin-left: 8px; font-size: 20px; }
+.cv .cv-download:hover { background: var(--ink); color: #ffd6b0; text-decoration: none; }
+.cv .cv-download:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.cv .cv-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr); align-items: start; gap: 72px; margin-top: 48px; }
+.cv .cv-section-title { margin: 0 0 28px; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -.03em; }
+.cv .cv-entries { list-style: none; margin: 0; padding: 0; }
+.cv .cv-entry { padding: 28px 0; border-top: 1px solid rgb(0 0 0 / .22); }
+.cv .cv-entry:first-child { padding-top: 0; border-top: 0; }
+.cv .cv-entry:last-child { padding-bottom: 0; }
+.cv .cv-entry header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 24px; }
+.cv h4 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.cv .cv-employer { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+.cv .cv-date { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.6; }
+.cv .cv-entry ul { margin: 18px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.75; }
+.cv .cv-entry li + li { margin-top: 10px; }
+.cv strong { font-weight: 500; }
+.cv .cv-sidebar { padding-left: 32px; border-left: 1px solid rgb(0 0 0 / .22); }
+.cv .cv-details + .cv-details { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgb(0 0 0 / .22); }
+.cv .cv-sidebar .cv-section-title { margin-bottom: 24px; font-size: 18px; }
+.cv .cv-sidebar p, .cv .cv-skills { margin: 8px 0 0; font-size: 14px; line-height: 1.75; }
+.cv .cv-sidebar .cv-date { margin-top: 8px; font-size: 12px; }
+.cv .cv-course + .cv-course { margin-top: 24px; }
+.cv .cv-skills dt { margin-top: 20px; font-weight: 700; }
+.cv .cv-skills dt:first-child { margin-top: 0; }
+.cv .cv-skills dd { margin: 6px 0 0; }
+@media (max-width: 1100px) {
+  .cv .cv-layout { gap: 40px; }
+  .cv .cv-entry header { grid-template-columns: 1fr; gap: 8px; }
+  .cv .cv-intro { gap: 32px; }
+}
+@media (max-width: 860px) {
+  .cv .cv-intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
+  .cv .cv-download { justify-self: start; }
+  .cv .cv-layout { grid-template-columns: 1fr; gap: 48px; margin-top: 32px; }
+  .cv .cv-sidebar { padding-left: 0; padding-top: 32px; border-left: 0; border-top: 1px solid currentColor; }
+  .cv .cv-section-title { margin-bottom: 24px; }
+  .cv .cv-summary { font-size: 14px; line-height: 1.7; }
+  .cv .cv-entry ul { font-size: 14px; }
+}
 .note { margin: 0; font-size: var(--small); }
 .hire-link { display: inline-block; white-space: nowrap; margin: 3vh 0 2.5vh; font-size: min(11.2vw, 260px); line-height: .95; letter-spacing: -.03em; }
 .hire-link:hover { text-decoration: none !important; }
@@ -138,19 +166,19 @@ html { scroll-behavior: smooth; }
 .legal nav { display: flex; gap: 1.8em; }
 
 @media (max-width: 860px) {
-  :root { --gutter: 18px; --small: 16px; }
+  :root { --gutter: 18px; --small: 15px; }
   .site-head { padding: 18px; }
+  .row { padding: 18px 0; gap: 4px 14px; }
   .cols { grid-template-columns: 1fr; gap: 28px; max-width: none; }
   .statement { font-size: 28px; }
-  .stats, .cv-cols { grid-template-columns: 1fr; gap: 28px; }
-  .stats b { font-size: 48px; }
   .legal { flex-wrap: wrap; gap: 12px 24px; padding-top: 14px; }
 }
 
-/* Reduced motion: no zoom. The hero is one window, then the content follows as an ordinary page on flat colours. */
-.reduced .bg { display: none; }
-.reduced .hero-wrap { height: 100vh; height: 100svh; }
-.reduced .flow-mask { margin-top: 0; background: var(--sky); }
+/* Reduced motion: no zoom. The content simply follows the logo as an ordinary page. */
+.reduced .scroll-space, .reduced .bg { display: none; }
+.reduced .flow-mask { position: relative; inset: auto; opacity: 1; pointer-events: auto; margin-top: 100vh; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.reduced .stage { position: absolute; height: 100vh; }
+.reduced .work, .reduced .flow-mask { background: var(--sky); }
 .reduced .fashion { background: #bdbacb; }
 .reduced .research { background: #f3a6aa; }
 .reduced .about { background: var(--blush); }
@@ -165,37 +193,44 @@ html { scroll-behavior: smooth; }
 .swapped .brand-mark .txt { visibility: hidden; }
 .swapped .brand-mark .zc { visibility: visible; }
 
+/* Row thumbnails: only where there is no hover cursor to show the logo */
+.thumb { display: none; width: 56px; height: 56px; object-fit: contain; object-position: left center; }
+
 /* The plain scrolling page (phones, tablets, reduced motion) */
 .static .site-head { position: absolute; }
 .static .stage { height: 100vh; height: 100svh; }
+.static .flow-mask { margin-top: 100vh; margin-top: 100svh; }
+.static .work { padding: 12vh 0 14vh; }
 .static .about { height: auto; padding: 14vh 0; }
 .static .statement { margin: 4vh 0 8vh; }
 .static .cv { padding: 14vh 0; }
 .static .foot { min-height: 80vh; min-height: 80svh; }
+.static .rows:hover .row { opacity: 1; }
+@media (hover: none) { .thumb { display: block; } .row { grid-template-columns: auto 1fr auto; } }
 @media (max-width: 860px) {
-  .works { padding: 8vh 0 6vh; }
-  .work + .work { margin-top: 10vh; }
-  .rows, .fashion .rows { grid-template-columns: 1fr; gap: 5vh 0; }
-  .row { column-gap: 12px; row-gap: 4px; }
-  .media, .lead .media, .fashion .media, .research .media { aspect-ratio: 16 / 10; margin-bottom: 6px; }
-  .brand, .lead .brand { font-size: 26px; }
+  .row { grid-template-columns: auto 1fr; align-items: center; }
+  .thumb { grid-row: 1 / span 2; width: 48px; height: 48px; }
+  .brand { grid-column: 2; font-size: 26px; }
+  .role { grid-column: 2; }
+  .more { display: none; }
   .lockup { width: 88vw; }
-  .static .cv-cols p { margin-bottom: 1.6em; }
-  .static .cv-cols p + .label { margin-top: 2em; }
-  .static .stats { margin-bottom: 8vh; }
-  .static .cv .bio { margin: 4vh 0 8vh; }
   .hire-link { font-size: calc((100vw - 44px) / 7.9); }
   .site-head nav { gap: .9em; }
 }
 .note.email { margin: 0 0 1.2em; }
 
+/* Wrapper has no box of its own on desktop */
+.hero-wrap { display: contents; }
+
 /* Phones and tablets: the C zooms while the stage is pinned, then the page scrolls normally over one fixed colour layer
    whose colour fades from section to section (see initLite). */
-.lite .hero-wrap { z-index: 1; height: 200vh; height: 200svh; }
+.lite .hero-wrap { display: block; position: relative; z-index: 1; height: 200vh; height: 200svh; }
 .lite .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .lite .lockup-wrap { will-change: transform; }
+.lite .scroll-space { display: none; }
 .lite .bg { position: fixed; inset: 0; z-index: 0; opacity: 0; }
-.lite .flow-mask { opacity: 1; }
+.lite .flow-mask { position: relative; inset: auto; z-index: 1; margin-top: -100vh; margin-top: -100svh; opacity: 1; pointer-events: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.lite .work { padding-top: 6vh; }
 
 /* Portrait: fills the whole right side of the about section, edge to edge */
 .portrait { position: absolute; top: 0; bottom: 0; right: calc(-1 * var(--gutter)); width: 33%; margin: 0; background: #111; }
@@ -210,6 +245,12 @@ html { scroll-behavior: smooth; }
 .role-track > span { display: block; height: 1.25em; line-height: 1.25em; white-space: nowrap; width: max-content; }
 @media (prefers-reduced-motion: reduce) { .role-cycle, .role-track { transition: none; } }
 .role-wit { opacity: .6; }
+
+/* Strategy, fashion & design and research follow each other down the column; then the page slides sideways to about, CV and the footer. Phones, tablets and reduced motion get a plain page. */
+@media (max-width: 860px) {
+  .research .row { grid-template-columns: 1fr; }
+  .research .brand, .research .role { grid-column: 1; }
+}
 
 /* Five nav items need to fit a phone */
 @media (max-width: 480px) { .site-head nav { gap: .5em; } }
