@@ -13,7 +13,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Zaira Christa", "url": "https://www.zairachrista.com/"}</script>
   <title>Zaira Christa — Brand Strategist and Designer</title>
   <link rel="preload" href="fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=16">
+  <link rel="stylesheet" href="home.css?v=17">
   <script>
     // Reduced motion gets a plain page. Phones and tablets get a light version of the scroll animation (see initLite).
     try {
@@ -57,8 +57,8 @@
   <div class="bg" id="bg" aria-hidden="true"></div>
   <div class="flow-mask" id="flowMask">
     <div class="flow" id="flow">
-      <div class="works">
-      <section class="work" id="work" aria-labelledby="work-h">
+      <div class="works" id="work">
+      <section class="work" id="strategy" aria-labelledby="work-h">
         <h2 class="label" id="work-h">strategy <span>(04)</span></h2>
         <ol class="rows">
       <li><a class="row" href="the-reach-riverside.html" data-iris data-logo="logos/the-reach-riverside.png"><img class="thumb" src="logos/the-reach-riverside.png" alt="" width="64" height="64"><span class="brand">THE REACH RIVERSIDE</span><span class="role">Lead brand designer + strategist</span><span class="more">Learn more <span aria-hidden="true">↗</span></span></a></li>
@@ -76,14 +76,6 @@
         </ol>
       </section>
 
-      <section class="work research" id="research" aria-labelledby="research-h">
-        <h2 class="label" id="research-h">research <span>(03)</span></h2>
-        <ol class="rows">
-      <li><a class="row" href="sonic-graffiti.html" data-iris><span class="brand">SONIC GRAFFITI</span><span class="role">2025</span><span class="more">Learn more <span aria-hidden="true">↗</span></span></a></li>
-      <li><a class="row" href="sonic-anti-intimacy.html" data-iris><span class="brand">SONIC ANTI-INTIMACY</span><span class="role">2025</span><span class="more">Learn more <span aria-hidden="true">↗</span></span></a></li>
-      <li><a class="row" href="sonic-intangibility.html" data-iris><span class="brand">SONIC INTANGIBILITY</span><span class="role">2025</span><span class="more">Learn more <span aria-hidden="true">↗</span></span></a></li>
-        </ol>
-      </section>
       </div>
 
       <div class="after" id="after">
@@ -221,7 +213,7 @@
     var RANGE_VH = 1.5;                  // scroll distance (in window heights) over which the zoom plays
     var ABOUT_HOLD_VH = 0;               // extra scrolling the about section stays centred for (0 = not sticky)
     var HOLD_VH = .3;                    // extra distance the work list stays put, so a hard scroll up doesn't start closing the C
-    var PAN_VH = 1;                      // scroll distance (in window heights) over which the page slides sideways from research to about
+    var PAN_VH = 1;                      // scroll distance (in window heights) over which the page slides sideways from work to about
     var VIEW_W = 920, C_INNER_R = 183, C_OFFSET_X = 1197 - 1000;  // lockup viewBox units
     function clamp01(x) { return Math.max(0, Math.min(1, x)); }
     function smooth(a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -238,8 +230,6 @@
       var flow = document.getElementById('flow');
       var works = document.querySelector('.works');
       var after = document.getElementById('after');
-      var fashion = document.getElementById('fashion');
-      var research = document.getElementById('research');
       var about = document.getElementById('about');
       var cv = document.getElementById('cv');
       var foot = document.querySelector('.foot');
@@ -256,8 +246,8 @@
       var nudge = document.getElementById('nudge');
       var lockup = document.querySelector('.lockup');
       var meltMax = 0;
-      var unit, maxScale, vh, vw, zoomDone, zoomEnd, panStart, panEnd, worksMax, afterH, fashionTop, researchTop, aboutTop, cvTop, footTop, aboutHold, maxY = Infinity;
-      var SKY = [135, 206, 235], RESEARCH = [243, 166, 170], BLUSH = [247, 212, 214], ORANGE = [255, 214, 176], GREEN = [208, 234, 200];
+      var unit, maxScale, vh, vw, zoomDone, zoomEnd, panStart, panEnd, worksMax, afterH, aboutTop, cvTop, footTop, aboutHold, maxY = Infinity;
+      var SKY = [135, 206, 235], BLUSH = [247, 212, 214], ORANGE = [255, 214, 176], GREEN = [208, 234, 200];
       function measure() {
         unit = wrap.offsetWidth / VIEW_W;  // px per viewBox unit (offsetWidth ignores transforms)
         // big enough that the C's inner edge sits beyond the window corners
@@ -265,18 +255,14 @@
         vh = window.innerHeight;
         zoomDone = vh * RANGE_VH;          // scrollY at which the blue fills the window
         zoomEnd = vh * (RANGE_VH + HOLD_VH); // scrollY at which the work list starts moving; in between everything holds still
-        // The sideways slide starts when research is centred in the window. The gap above research is made big enough that by then the
-        // line under the last fashion row has left the top of the window.
-        var rH = research.offsetHeight, centred = Math.max(0, (vh - rH) / 2);
-        research.style.marginTop = Math.max(vh * .14, centred + vh * .12) + 'px';
-        worksMax = Math.max(0, research.offsetTop - centred);   // how far the strategy / fashion / research column scrolls up
-        panStart = zoomEnd + worksMax;       // scrollY at which the end of research is in view and the sideways slide begins
+        // All six projects share one screen. Keep them still briefly before the slide to about.
+        // If a short viewport needs more room, let the work list scroll to its end first.
+        worksMax = Math.max(0, works.offsetHeight - vh);
+        panStart = zoomEnd + worksMax + vh * .55;
         panEnd = panStart + vh * PAN_VH;     // scrollY at which about is in view; from here it scrolls upwards
         vw = mask.clientWidth;               // how far the column slides sideways; about, CV and the footer sit this far to the right
         flow.style.setProperty('--pan', vw + 'px');
         after.style.top = worksMax + 'px';   // about starts at the top of the window once the slide has finished
-        fashionTop = fashion.offsetTop;
-        researchTop = research.offsetTop;
         afterH = after.offsetHeight;
         aboutTop = about.offsetTop;
         cvTop = cv.offsetTop;
@@ -307,10 +293,10 @@
       function toRaw(sh) { return sh <= aboutTop ? sh : sh + aboutHold; }
       var drive = null;
       function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      // how far across to research we are (0 = work list in view, 1 = research in view)
+      // how far across to about we are (0 = work list in view, 1 = about in view)
       function panAt(y) { return smooth(0, 1, (y - panStart) / (panEnd - panStart)); }
-      // how far the column has moved up: through strategy, fashion and research, a pause for the slide, then up through about, CV and the footer
-      function vShift(y) { return y <= panStart ? Math.max(0, y - zoomEnd) : worksMax + toShift(Math.max(0, y - panEnd)); }
+      // Hold the combined work view during the slide, then scroll through about, CV and the footer.
+      function vShift(y) { return y <= panStart ? Math.min(worksMax, Math.max(0, y - zoomEnd)) : worksMax + toShift(Math.max(0, y - panEnd)); }
       function go(to, home) {
         var from = window.scrollY;
         if (Math.abs(to - from) < 2) return;
@@ -475,7 +461,7 @@
       }
 
       // Arriving from another page (e.g. index.html#cv): start at that section.
-      var jump = { '#work': zoomEnd, '#fashion': zoomEnd + Math.min(worksMax, Math.max(0, fashionTop - vh * .19)), '#research': zoomEnd + Math.min(worksMax, Math.max(0, researchTop - vh * .19)), '#about': panEnd + aboutTop, '#cv': panEnd + toRaw(cvTop) }[location.hash];
+      var jump = { '#work': zoomEnd, '#fashion': zoomEnd, '#about': panEnd + aboutTop, '#cv': panEnd + toRaw(cvTop) }[location.hash];
       if (jump !== undefined) { window.scrollTo(0, jump); current = jump; }
       else current = Math.max(0, Math.min(maxY, window.scrollY));
       var lastFrame = performance.now();
@@ -541,13 +527,9 @@
         // Opening: the rows fade in once the disc is fully blue (p = .6). Going home they stay full strength
         // and only go as the blue goes.
         var on = homing ? smooth(.08, .6, p) : smooth(.6, .75, p);
-        // the backdrop fades slowly with the scroll: blue (strategy) -> pastel red (research), halfway between the two at
-        // the fashion section; as the page slides across to about it turns blush, then orange (CV) and green (footer) as they arrive
+        // Both project groups share the blue work view; the slide to about turns it blush.
         function mix(c1, c2, k) { return c1.map(function (c, i) { return c + (c2[i] - c) * k; }); }
-        var rowsY = Math.min(shift, worksMax);
-        var fMid = Math.max(1, Math.min(worksMax, fashionTop - vh * .15)), rMid = Math.max(fMid + 1, Math.min(worksMax, researchTop - vh * .15));
-        var col = mix(SKY, RESEARCH, .5 * smooth(0, fMid, rowsY) + .5 * smooth(fMid, rMid, rowsY));   // halfway between the two at the fashion section
-        col = mix(col, BLUSH, pan);
+        var col = mix(SKY, BLUSH, pan);
         var upY = Math.max(0, shift - worksMax);
         [[cvTop, ORANGE], [footTop, GREEN]].forEach(function (st) {
           col = mix(col, st[1], smooth(st[0] - vh * .9, st[0] - vh * .1, upY));
@@ -572,8 +554,8 @@
       var wrap = document.querySelector('.lockup-wrap'), disc = document.getElementById('disc');
       var zfade = document.getElementById('zfade'), subfade = document.getElementById('subfade');
       var bg = document.getElementById('bg'), stage = document.querySelector('.stage'), nudge = document.getElementById('nudge'), list = document.getElementById('flowMask');
-      var sections = ['fashion', 'research', 'about', 'cv'].map(function (id) { return document.getElementById(id); }).concat(document.querySelector('.foot'));
-      var SKY = [135, 206, 235], STOPS = [[189, 186, 203], [243, 166, 170], [247, 212, 214], [255, 214, 176], [208, 234, 200]];   // red blush, blush, orange, green
+      var sections = ['about', 'cv'].map(function (id) { return document.getElementById(id); }).concat(document.querySelector('.foot'));
+      var SKY = [135, 206, 235], STOPS = [[247, 212, 214], [255, 214, 176], [208, 234, 200]];   // blush, orange, green
       var VIEW_W = 920, C_INNER_R = 183, C_OFFSET_X = 1197 - 1000;
       var native = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
       var unit, maxScale, range, vh, total, tops = [], ticking = false, lastCol = '', styleEl = null;
