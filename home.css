@@ -107,57 +107,9 @@ html:not(.static) .after { position: absolute; left: var(--pan, 100vw); width: 1
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; max-width: 62%; font-size: var(--small); line-height: 1.7; }
 .cols p { margin: 0; max-width: 30em; }
 
-.cv { padding: 24vh 0 26vh; }
-.foot { min-height: 110vh; display: flex; flex-direction: column; justify-content: space-between; padding: 12vh 0 var(--gutter); border-top: 1px solid #000; }
+.playground { padding: 24vh 0 26vh; }
+.foot { min-height: 110vh; display: flex; flex-direction: column; justify-content: space-between; padding: 12vh 0 var(--gutter); }
 .hire { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0; }
-/* CV: one reading column for experience, with supporting details alongside. */
-.cv .cv-inner { max-width: 1240px; margin-inline: auto; }
-.cv .cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 32px 64px; padding-bottom: 48px; border-bottom: 1px solid currentColor; }
-.cv .cv-eyebrow { margin: 0 0 20px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
-.cv h2 { margin: 0; font-size: clamp(28px, 3.5vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
-.cv .cv-title { margin: 16px 0 0; max-width: 36em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
-.cv .cv-summary { max-width: 66ch; margin: 24px 0 0; font-size: 15px; line-height: 1.75; }
-.cv .cv-download { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 16px; border: 1px solid currentColor; font-size: 14px; line-height: 1.4; }
-.cv .cv-download span:first-child { font-size: 12px; }
-.cv .cv-download span:last-child { margin-left: 8px; font-size: 20px; }
-.cv .cv-download:hover { background: var(--ink); color: #ffd6b0; text-decoration: none; }
-.cv .cv-download:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-.cv .cv-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr); align-items: start; gap: 72px; margin-top: 48px; }
-.cv .cv-section-title { margin: 0 0 28px; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -.03em; }
-.cv .cv-entries { list-style: none; margin: 0; padding: 0; }
-.cv .cv-entry { padding: 28px 0; border-top: 1px solid rgb(0 0 0 / .22); }
-.cv .cv-entry:first-child { padding-top: 0; border-top: 0; }
-.cv .cv-entry:last-child { padding-bottom: 0; }
-.cv .cv-entry header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 24px; }
-.cv h4 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; }
-.cv .cv-employer { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
-.cv .cv-date { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.6; }
-.cv .cv-entry ul { margin: 18px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.75; }
-.cv .cv-entry li + li { margin-top: 10px; }
-.cv strong { font-weight: 500; }
-.cv .cv-sidebar { padding-left: 32px; border-left: 1px solid rgb(0 0 0 / .22); }
-.cv .cv-details + .cv-details { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgb(0 0 0 / .22); }
-.cv .cv-sidebar .cv-section-title { margin-bottom: 24px; font-size: 18px; }
-.cv .cv-sidebar p, .cv .cv-skills { margin: 8px 0 0; font-size: 14px; line-height: 1.75; }
-.cv .cv-sidebar .cv-date { margin-top: 8px; font-size: 12px; }
-.cv .cv-course + .cv-course { margin-top: 24px; }
-.cv .cv-skills dt { margin-top: 20px; font-weight: 700; }
-.cv .cv-skills dt:first-child { margin-top: 0; }
-.cv .cv-skills dd { margin: 6px 0 0; }
-@media (max-width: 1100px) {
-  .cv .cv-layout { gap: 40px; }
-  .cv .cv-entry header { grid-template-columns: 1fr; gap: 8px; }
-  .cv .cv-intro { gap: 32px; }
-}
-@media (max-width: 860px) {
-  .cv .cv-intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
-  .cv .cv-download { justify-self: start; }
-  .cv .cv-layout { grid-template-columns: 1fr; gap: 48px; margin-top: 32px; }
-  .cv .cv-sidebar { padding-left: 0; padding-top: 32px; border-left: 0; border-top: 1px solid currentColor; }
-  .cv .cv-section-title { margin-bottom: 24px; }
-  .cv .cv-summary { font-size: 14px; line-height: 1.7; }
-  .cv .cv-entry ul { font-size: 14px; }
-}
 .note { margin: 0; font-size: var(--small); }
 .hire-link { display: inline-block; white-space: nowrap; margin: 3vh 0 2.5vh; font-size: min(11.2vw, 260px); line-height: .95; letter-spacing: -.03em; }
 .hire-link:hover { text-decoration: none !important; }
@@ -181,7 +133,7 @@ html:not(.static) .after { position: absolute; left: var(--pan, 100vw); width: 1
 .reduced .stage { position: absolute; height: 100vh; }
 .reduced .work, .reduced .flow-mask { background: var(--sky); }
 .reduced .about { background: var(--blush); }
-.reduced .cv { background: #ffd6b0; }
+.reduced .playground { background: #ffd6b0; }
 .reduced .foot { background: #d0eac8; }
 .reduced .flow { padding-inline: 0; }
 .reduced .flow > section, .reduced .works > section, .reduced .after > section, .reduced .after > footer, .reduced .flow > footer { padding-inline: var(--gutter); }
@@ -201,7 +153,7 @@ html:not(.static) .after { position: absolute; left: var(--pan, 100vw); width: 1
 .static .flow-mask { margin-top: 100vh; margin-top: 100svh; }
 .static .about { height: auto; padding: 14vh 0; }
 .static .statement { margin: 4vh 0 8vh; }
-.static .cv { padding: 14vh 0; }
+.static .playground { padding: 14vh 0; }
 .static .foot { min-height: 80vh; min-height: 80svh; }
 .static .rows:hover .row { opacity: 1; }
 @media (hover: none) { .thumb { display: block; } .row { grid-template-columns: auto 1fr auto; } }
@@ -256,3 +208,22 @@ html:not(.static) .after { position: absolute; left: var(--pan, 100vw); width: 1
 
 /* Five nav items need to fit a phone */
 @media (max-width: 480px) { .site-head nav { gap: .5em; } }
+
+/* Compact introduction and CV handoff. */
+.about .statement { margin-bottom: 5vh; }
+.playground { padding: 10vh 0; }
+.static .playground { padding: 8vh 0; }
+
+/* The CV sits beneath About; experiments have their own section. */
+.about-cv { margin-top: 28px; max-width: 62%; }
+.cv-download { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 16px; border: 1px solid currentColor; font-size: 14px; line-height: 1.4; text-decoration: none; }
+.cv-download:hover { background: var(--ink); color: var(--blush); }
+.cv-download:focus-visible, .playground-project:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.playground { padding: 12vh 0; }
+.playground-project { display: block; margin-top: 32px; padding: 32px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; text-decoration: none; }
+.playground-project h3 { max-width: 20ch; margin: 0 0 20px; font-size: clamp(28px, 4vw, 64px); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.playground-project p, .playground-open { font-size: var(--small); line-height: 1.6; }
+.playground-open { display: inline-block; margin-top: 12px; text-decoration: none; text-underline-offset: .25em; }
+.flow .playground-project:hover { text-decoration: none; }
+.playground-project:hover .playground-open { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (max-width: 860px) { .about-cv { max-width: none; } }
