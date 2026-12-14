@@ -128,7 +128,7 @@
 
     // Scrolling turns the C anti-clockwise and carries us through it: the C moves to the middle of the
     // window and grows, its centre fades to sky blue, and the blue ends up filling the whole window.
-    var DEG_PER_PX = 0.1, FOLLOW = 0.42;   // FOLLOW: share of the gap to the scroll position closed each 60Hz frame (lower = floatier, higher = tighter)
+    var DEG_PER_PX = 0.1;
     var HINT_IDLE_MS = 900;              // how long scrolling must stop before "(keep going)" appears
     var RANGE_VH = 1.5;                  // scroll distance (in window heights) over which the zoom plays
     var ABOUT_HOLD_VH = 0;               // extra scrolling the about section stays centred for (0 = not sticky)
@@ -384,7 +384,7 @@
       var jump = { '#work': zoomEnd, '#fashion': zoomEnd, '#about': panEnd + aboutTop, '#cv': panEnd + aboutTop, '#playground': panEnd + toRaw(playgroundTop) }[location.hash];
       if (jump !== undefined) { window.scrollTo(0, jump); current = jump; }
       else current = Math.max(0, Math.min(maxY, window.scrollY));
-      var lastFrame = performance.now();
+      var lastY = current;
       // Every write goes through put(), which skips it when the value hasn't changed, so a frame where nothing moved
       // costs the browser no style, layout or paint work.
       var cache = {};
@@ -392,7 +392,6 @@
       (function frame(now) {
         var y, p, shift, pan, homing = false, e = 0;
         idleStep(now, window.scrollY);
-        var dtMs = now - lastFrame; lastFrame = now;
         if (drive) {
           var t = clamp01((now - drive.t0) / drive.dur);
           e = ease(t);
@@ -404,13 +403,14 @@
         } else {
           // Safari's trackpad bounces past both ends; the page itself must not follow the bounce
           y = Math.max(0, Math.min(maxY, window.scrollY));
-          // same easing at 60Hz and 120Hz screens
-          current += (y - current) * (1 - Math.pow(1 - FOLLOW, Math.min(4, dtMs / 16.67)));
-          if (Math.abs(y - current) < 0.1) current = y;
+          // Follow the native scroll directly. Easing here adds visible input lag,
+          // especially when Safari scrolls independently of the main thread.
+          current = y;
         }
         if (homing) { p = drive ? drive.pStart * (1 - e) : 0; shift = drive ? drive.shift : 0; pan = drive ? drive.pan : 0; }
         else { p = clamp01(current / zoomDone); shift = vShift(current); pan = panAt(current); }
-        if (Math.abs(y - current) > 0.5 || drive) lastMove = performance.now();
+        if (y !== lastY || drive) lastMove = now;
+        lastY = y;
         // paused partway through: nudge them on. It sits under the C, so the C covers it as it grows.
         // once shown it stays (no fade-out) until the black of the C covers it, or we're back at the top
         if (p <= .03 || p >= .9) hintShown = false;
