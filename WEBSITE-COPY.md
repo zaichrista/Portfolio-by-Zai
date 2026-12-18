@@ -67,7 +67,7 @@ Brand strategist first, designer second. Builds sites end to end in Wix and in H
 ### By the numbers
 - **+33%**: ticket sales for Oxford Fashion Gala, running the Instagram campaign (300 → 400)
 - **×2**: ticket sales as co-creative director, concept to runway (150 → 300)
-- **1k → 6k**: accounts engaged in the two weeks after The Reach Riverside launched
+- **602 → 1,225 covers**: over 30 days following The Reach Riverside rebrand and SEO/GEO work
 - **2**: off-schedule London Fashion Week runway shows. Press: British Vogue (March 2023), Vanity Fair (April 2023)
 
 ### where I've been
@@ -148,7 +148,7 @@ I designed and built the restaurant's new website, created brand communications 
 - **the insight:** Competitor and audience analysis showed a gap for Mediterranean and continental dining on the riverside at Fulham Reach.
 - **the decision:** Position the restaurant in that gap: the river is Mediterranean, and so are we. A new name, identity and website say it everywhere a guest meets the brand.
 - **what I did:** Wrote the brief, designed the identity and built the Wix site. Then designed brand communications and campaigns for footfall, seasonal promotions and private events.
-- **the result:** 1k → 6k accounts engaged in the two weeks after launch.
+- **the result:** Covers rose from 602 to 1,225 over 30 days following the rebrand and SEO/GEO work.
 
 *Browser preview: thereachriverside.com (live site embed). Alt: Homepage of the Reach Riverside website*
 
