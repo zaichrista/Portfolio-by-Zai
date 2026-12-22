@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Babylon",
+    "image": "images/movie-posters/babylon.png",
+    "rating": "4½ / 5"
+  },
+  {
+    "title": "Knight and Day",
+    "image": "images/movie-posters/knight-and-day.png",
+    "rating": "4 / 5"
+  },
+  {
+    "title": "The Drama",
+    "image": "images/movie-posters/the-drama.png",
+    "rating": "1½ / 5"
+  }
+]

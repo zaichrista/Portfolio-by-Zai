@@ -4,3 +4,6 @@
 .env.local
 .env
 dist/
+
+# Wix CLI diagnostic output
+.wix/debug.log
