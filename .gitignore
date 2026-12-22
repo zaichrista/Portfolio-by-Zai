@@ -7,3 +7,6 @@ dist/
 
 # Wix CLI diagnostic output
 .wix/debug.log
+
+# local backups
+.local-backups/
