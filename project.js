@@ -10,7 +10,8 @@
       b.style.position = 'static';             // measure where it would naturally sit, not where it is pinned
       var natural = top(b);
       b.style.position = '';
-      b.style.top = want + 'px';
+      // A page with work underneath keeps the same opening position but does not pin, so the preview never covers the work.
+      if (!b.parentElement.querySelector('.brand-sheet')) b.style.top = want + 'px';
       b.style.marginTop = Math.max(0, want - natural) + 'px';
     });
   }

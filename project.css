@@ -124,15 +124,27 @@ a:hover { text-decoration-thickness: 2px; }
 /* Five nav items need to fit a phone */
 @media (max-width: 480px) { .site-head { font-size: 13px; } .site-head nav { gap: .5em; } }
 
-/* Brand guidelines, page by page: in the left column under the text, two columns (the cover spans both), while the website preview stays pinned beside it */
-.project:has(.brand-sheet) .browser { grid-row: 1 / span 4; }
-.brand-sheet { grid-column: 1; grid-row: 4; margin-top: 6vh; font-size: var(--body); line-height: 1.6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4vh 1vw; align-items: start; }
-.brand-sheet > h2, .brand-sheet > p, .brand-sheet > figure:first-of-type { grid-column: 1 / -1; }
+/* Riverside: the writing and website preview on top, then all the work across the full width underneath */
+.project:has(.brand-sheet) .browser { grid-row: 1 / span 2; position: relative; top: auto; } /* not pinned here, so it never sits over the work below */
+.brand-sheet { grid-column: 1 / -1; grid-row: 3; margin-top: 8vh; font-size: var(--body); line-height: 1.6; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6vh 1vw; align-items: start; }
+.brand-sheet .group { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.6vh 1vw; align-content: start; align-items: start; }
+.brand-sheet .group > h2, .brand-sheet .group > p { grid-column: 1 / -1; }
+.brand-sheet .g-happy, .brand-sheet .g-posters { grid-column: span 10; }
+.brand-sheet .g-posters > h2 { margin-bottom: 1.6em; } /* lines its pictures up with happy hour, which has a line of text */
+.brand-sheet .g-menus { grid-column: span 12; }
+.brand-sheet .g-cards { grid-column: span 8; }
 .brand-sheet p { margin: 0; max-width: 60em; }
 .brand-sheet figure { margin: 0; }
+.brand-sheet a { display: block; }
 .brand-sheet img { display: block; width: 100%; height: auto; border: 1px solid #000; background: #fff; }
 .brand-sheet figcaption { margin-top: .5em; font-size: calc(var(--body) * .85); line-height: 1.3; }
-@media (max-width: 860px) { .project:has(.brand-sheet) .browser { grid-row: auto; } .brand-sheet { order: 5; grid-row: auto; margin-top: 4vh; grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .project:has(.brand-sheet) .browser { grid-row: auto; }
+  .brand-sheet { order: 5; grid-row: auto; margin-top: 4vh; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .brand-sheet .group { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+  .brand-sheet .g-identity { grid-template-columns: minmax(0, 1fr); }
+  .brand-sheet .g-posters > h2 { margin-bottom: 0; }
+}
 
 /* Fashion label page: a press and numbers panel stands in for the website preview */
 .press { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 11vh; align-self: start; border: 1px solid #000; padding: 1.6em; font-size: var(--small); line-height: 1.5; animation: rise .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
